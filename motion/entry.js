@@ -1,12 +1,10 @@
 /* Olea Group motion layer. Source for public/js/motion.js (see motion/README.md to rebuild).
    One timing curve for everything: cubic-bezier(.4, 0, .2, 1), the same value as --ease in index.html */
 import { animate, inView } from 'motion';
-import NumberFlow, { define } from 'number-flow';
 import BezierEasing from 'bezier-easing';
 
 const CURVE = [0.4, 0, 0.2, 1];
 const ease = BezierEasing(...CURVE);
-const css = `cubic-bezier(${CURVE.join(',')})`;
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -45,20 +43,12 @@ else {
     if (to) { if (!to.hasAttribute('tabindex')) to.setAttribute('tabindex', '-1'); to.focus({ preventScroll: true }); }
   });
 
-  /* Figures that roll up when they come into view. The page text stays as written for no-JS readers */
-  define('number-flow', NumberFlow);
-  const timing = { duration: 1300, easing: css };
-  const roll = (span, start) => {
-    const nf = document.createElement('number-flow');
-    nf.numberPrefix = span.dataset.pre || '';
-    nf.numberSuffix = span.dataset.suf || '';
-    Object.assign(nf, { transformTiming: timing, spinTiming: timing, opacityTiming: { duration: 450, easing: css } });
-    nf.animated = false; nf.update(0);
-    span.replaceChildren(nf);
-    requestAnimationFrame(() => { nf.animated = true; start(() => nf.update(+span.dataset.to)); });
-  };
-  document.querySelectorAll('.nf').forEach(span => roll(span, go => {
-    const watch = span.closest('[data-nf-watch]') ? document.querySelector(span.closest('[data-nf-watch]').dataset.nfWatch) : span;
-    inView(watch, () => { setTimeout(go, 150); }, { amount: .4 });
-  }));
+  /* 60+ ticks up from 0 to 60 when the dots start. The page text stays as written for no-JS readers */
+  document.querySelectorAll('.nf').forEach(span => {
+    const to = +span.dataset.to, suf = span.dataset.suf || '', box = span.closest('[data-nf-watch]');
+    span.textContent = '0' + suf;
+    inView(box ? document.querySelector(box.dataset.nfWatch) : span, () => {
+      animate(0, to, { duration: 1.6, delay: .15, ease: CURVE, onUpdate: v => { span.textContent = Math.round(v) + suf; } });
+    }, { amount: .4 });
+  });
 }
