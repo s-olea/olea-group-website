@@ -73,6 +73,7 @@
   ]
 }
 </script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('mo');setTimeout(()=>{if(!window.oleaMotion)document.documentElement.classList.remove('mo')},2500)}</script>
 <link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -80,7 +81,7 @@
 @font-face{font-family:"Noto Sans";src:url(/fonts/noto-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:light;
 --navy:#1E293B;--blue:#1E40AF;--white:#fff;--ink:#0F172A;--slate:#475569;--rule:#CBD5E1;--pale:#F1F5F9;--sky:#BFDBFE;
---head:"Playfair Display",Georgia,serif;--body:"Noto Sans",Arial,sans-serif;--gut:max(5vw,20px)}
+--ease:cubic-bezier(.4,0,.2,1);--head:"Playfair Display",Georgia,serif;--body:"Noto Sans",Arial,sans-serif;--gut:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--white);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -95,7 +96,7 @@ img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1320px;margin:0 auto;padding-inline:var(--gut)}
 section{padding-block:clamp(72px,9vw,136px)}
 .lede{font-size:clamp(18px,1.45vw,20px);color:var(--slate)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font:600 16px var(--body);text-decoration:none;border:1.5px solid currentColor;border-radius:3px;background:none;color:var(--navy);cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font:600 16px var(--body);text-decoration:none;border:1.5px solid currentColor;border-radius:3px;background:none;color:var(--navy);cursor:pointer;transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease)}
 .btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
 .btn.fill{background:var(--navy);border-color:var(--navy);color:#fff}
 .btn.fill:hover{background:#334155;border-color:#334155}
@@ -108,7 +109,7 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px}
 header .logo img{width:142px;height:auto}
 nav{display:flex;align-items:center;gap:28px}
-nav a:not(.btn){color:var(--navy);text-decoration:none;font-size:15px;font-weight:500;padding:10px 0;background:linear-gradient(var(--blue),var(--blue)) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size .22s}
+nav a:not(.btn){color:var(--navy);text-decoration:none;font-size:15px;font-weight:500;padding:10px 0;background:linear-gradient(var(--blue),var(--blue)) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size .22s var(--ease)}
 nav a:not(.btn):hover,nav a.here{background-size:100% 2px}
 nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 #menu{display:none;min-height:44px;padding:0 16px;font-size:15px}
@@ -161,7 +162,7 @@ figure{margin:0}
 .count{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px clamp(32px,6vw,96px);align-items:center}
 .sixty{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(5px,.8vw,11px)}
 .sixty i{aspect-ratio:1;background:var(--navy);border-radius:50%}
-.go .sixty i{animation:pop .45s both;animation-delay:calc(var(--i)*22ms)}
+.go .sixty i{animation:pop .45s var(--ease) both;animation-delay:calc(var(--i)*22ms)}
 @keyframes pop{from{background:#E2E8F0;transform:scale(.55)}}
 .cover p{color:var(--slate)}
 @media(max-width:860px){.count{grid-template-columns:minmax(0,1fr)}}
@@ -186,6 +187,8 @@ dt{font-weight:600;color:var(--navy)}dd{margin:0;color:#334155}
 footer{background:var(--ink);color:#CBD5E1;font-size:14px;padding-block:40px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 footer img{width:120px}footer a{color:#fff}footer nav,footer .l{display:flex;gap:24px}
+.mo :is(.intro>*,.funds .foot,.scope .wrap>h3,.count>div:first-child,.invest .say,.invest dl,.about .wrap>*,.contact .wrap>*,.three>*){opacity:0}
+.nf{font-variant-numeric:lining-nums tabular-nums}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -281,9 +284,9 @@ footer img{width:120px}footer a{color:#fff}footer nav,footer .l{display:flex;gap
 </section>
 
 <section class="track" id="track">
-  <div class="wrap count">
+  <div class="wrap count" data-nf-watch="#sixty">
     <div>
-      <h2>60+ commercial due diligence and strategy engagements in aerospace</h2>
+      <h2><span class="nf" data-to="60" data-suf="+">60+</span> commercial due diligence and strategy engagements in aerospace</h2>
       <p class="lede" style="margin-top:22px">Each one meant working out how a business makes its money, who it competes with, and what could go wrong. Our experience stems from time at Oliver Wyman, a global consulting firm, where we did sector-specific work for private equity firms and corporate buyers.</p>
     </div>
     <div class="sixty" id="sixty" role="img" aria-label="A field of sixty dots, representing 60+ engagements"></div>
@@ -337,6 +340,7 @@ footer img{width:120px}footer a{color:#fff}footer nav,footer .l{display:flex;gap
 
 <footer><div class="wrap"><img src="/img/olea-horizontal-plain-white.svg" alt="Olea Group" width="120" height="23"><span>© 2026 Olea Group. Aerospace advisory and investing</span><span class="l"><a href="https://www.linkedin.com/in/santiagoolea">LinkedIn</a><a href="/privacy.html">Privacy</a></span></div></footer>
 
+<script src="/js/motion.js"></script>
 <script src="/js/site.js"></script>
 </body>
 </html>
