@@ -19,7 +19,7 @@ const dotIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersect
 dotIO.observe($('sixty'));
 
 /* Shared helpers for the two dot fields */
-const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2, clamp = t => Math.max(0, Math.min(1, t));
+const ease = window.oleaMotion?.ease || (t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2), clamp = t => Math.max(0, Math.min(1, t));
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const fit = c => { const r = c.parentElement.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2); if (c.w === r.width && c.h === r.height) return false; c.w = r.width; c.h = r.height; c.width = c.w * k; c.height = c.h * k; c.getContext('2d').setTransform(k, 0, 0, k, 0, 0); return true; };
 const seen = new Map(), seeIO = new IntersectionObserver(es => es.forEach(e => seen.set(e.target, e.isIntersecting)));
