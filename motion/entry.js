@@ -43,11 +43,14 @@ else {
     if (to) { if (!to.hasAttribute('tabindex')) to.setAttribute('tabindex', '-1'); to.focus({ preventScroll: true }); }
   });
 
-  /* 60+ ticks up from 0 to 60 when the dots start. The page text stays as written for no-JS readers */
+  /* 60+ ticks up from 0 to 60 when the dots start. Until then the real "60+" stays in the page
+     (hidden by .nf-wait), so search engines and screen readers never read "0+" */
   document.querySelectorAll('.nf').forEach(span => {
     const to = +span.dataset.to, suf = span.dataset.suf || '', box = span.closest('[data-nf-watch]');
-    span.textContent = '0' + suf;
+    span.classList.add('nf-wait');
     inView(box ? document.querySelector(box.dataset.nfWatch) : span, () => {
+      span.textContent = '0' + suf;
+      span.classList.remove('nf-wait');
       animate(0, to, { duration: 1.6, delay: .15, ease: CURVE, onUpdate: v => { span.textContent = Math.round(v) + suf; } });
     }, { amount: .4 });
   });
